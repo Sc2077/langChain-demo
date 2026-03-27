@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL 问答系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>SQL 问答系统</h1>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#query" class="nav-item active" data-tab="query">
+                    <span>💬</span> 智能问答
+                </a>
+                <a href="#schema" class="nav-item" data-tab="schema">
+                    <span>🗄️</span> 数据库结构
+                </a>
+                <a href="#settings" class="nav-item" data-tab="settings">
+                    <span>⚙️</span> 设置
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <span id="username-display">用户</span>
+                </div>
+                <button id="logoutBtn" class="btn btn-outline btn-full">退出登录</button>
+            </div>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 查询标签页 -->
+            <div id="query-tab" class="tab-content active">
+                <div class="query-container">
+                    <div class="query-header">
+                        <h2>智能问答</h2>
+                        <div class="db-selector">
+                            <label>数据库类型：</label>
+                            <select id="dbType">
+                                <option value="sqlite">SQLite (Chinook)</option>
+                                <option value="mysql">MySQL</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="query-form">
+                        <div class="input-group">
+                            <textarea 
+                                id="questionInput" 
+                                placeholder="请输入您的问题，例如：统计有多少个艺术家？"
+                                rows="3"
+                            ></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="visualizeCheckbox">
+                                <span>生成可视化图表</span>
+                            </label>
+                            <button id="queryBtn" class="btn btn-primary">
+                                <span class="btn-text">查询</span>
+                                <span class="btn-loading">查询中...</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="queryResult" class="query-result" style="display: none;">
+                        <div id="answerContainer" class="answer-section"></div>
+                        <div id="sqlContainer" class="sql-section"></div>
+                        <div id="chartContainer" class="chart-section"></div>
+                    </div>
+                    
+                    <!-- 对话历史 -->
+                    <div id="conversationHistory" class="conversation-history"></div>
+                </div>
+            </div>
+            
+            <!-- Schema 标签页 -->
+            <div id="schema-tab" class="tab-content">
+                <div class="schema-container">
+                    <div class="schema-header">
+                        <h2>数据库结构</h2>
+                        <div class="db-selector">
+                            <label>数据库类型：</label>
+                            <select id="schemaDbType">
+                                <option value="sqlite">SQLite (Chinook)</option>
+                                <option value="mysql">MySQL</option>
+                            </select>
+                        </div>
+                        <button id="loadSchemaBtn" class="btn btn-primary">加载</button>
+                    </div>
+                    <div id="schemaContent" class="schema-content">
+                        <p class="placeholder">点击"加载"按钮查看数据库结构</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 设置标签页 -->
+            <div id="settings-tab" class="tab-content">
+                <div class="settings-container">
+                    <h2>设置</h2>
+                    <form id="settingsForm" class="settings-form">
+                        <h3>MySQL 连接配置</h3>
+                        <div class="form-group">
+                            <label for="mysqlHost">主机地址</label>
+                            <input type="text" id="mysqlHost" value="localhost" placeholder="localhost">
+                        </div>
+                        <div class="form-group">
+                            <label for="mysqlPort">端口</label>
+                            <input type="number" id="mysqlPort" value="3306" placeholder="3306">
+                        </div>
+                        <div class="form-group">
+                            <label for="mysqlUser">用户名</label>
+                            <input type="text" id="mysqlUser" value="root" placeholder="root">
+                        </div>
+                        <div class="form-group">
+                            <label for="mysqlPassword">密码</label>
+                            <input type="password" id="mysqlPassword" placeholder="MySQL 密码">
+                        </div>
+                        <div class="form-group">
+                            <label for="mysqlDatabase">数据库名</label>
+                            <input type="text" id="mysqlDatabase" value="chinook" placeholder="数据库名">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">保存配置</button>
+                            <button type="button" id="testConnectionBtn" class="btn btn-outline">测试连接</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- 加载遮罩 -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>处理中...</p>
+    </div>
+    
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
